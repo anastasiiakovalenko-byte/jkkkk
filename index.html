@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Serenity Massage</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --blush: #F2C4CE;
+    --rose: #E8A0B0;
+    --deep-rose: #C97A8F;
+    --petal: #FDE8EE;
+    --soft-pink: #FAD4DC;
+    --warm-white: #FFF8FA;
+    --text-dark: #4A2A35;
+    --text-mid: #7A4A57;
+    --text-light: #B07080;
+  }
+
+  body {
+    background: #f0e0e8;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    font-family: 'DM Sans', sans-serif;
+  }
+
+  .phone {
+    width: 390px;
+    height: 844px;
+    background: var(--warm-white);
+    border-radius: 48px;
+    overflow: hidden;
+    position: relative;
+    box-shadow: 0 40px 80px rgba(180, 80, 110, 0.25), 0 0 0 1px rgba(200,120,150,0.15);
+  }
+
+  .screen {
+    width: 100%;
+    height: 100%;
+    overflow-y: auto;
+    scrollbar-width: none;
+    position: relative;
+  }
+  .screen::-webkit-scrollbar { display: none; }
+
+  /* Hero */
+  .hero {
+    height: 220px;
+    background: linear-gradient(160deg, #F2C4CE 0%, #E8A0B0 50%, #C97A8F 100%);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 0 28px 24px;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 200px; height: 200px;
+    background: rgba(255,255,255,0.12);
+    border-radius: 50%;
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    top: 20px; left: -40px;
+    width: 120px; height: 120px;
+    background: rgba(255,255,255,0.08);
+    border-radius: 50%;
+  }
+
+  .status-bar {
+    position: absolute;
+    top: 14px; left: 0; right: 0;
+    display: flex;
+    justify-content: space-between;
+    padding: 0 28px;
+    font-size: 11px;
+    color: rgba(255,255,255,0.85);
+    font-weight: 500;
+  }
+
+  .logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px;
+    font-weight: 300;
+    color: white;
+    letter-spacing: 2px;
+    z-index: 1;
+  }
+
+  .logo span {
+    font-style: italic;
+    font-weight: 300;
+  }
+
+  .tagline {
+    font-size: 12px;
+    color: rgba(255,255,255,0.8);
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-top: 4px;
+    z-index: 1;
+  }
+
+  /* Content */
+  .content {
+    padding: 24px 22px 32px;
+  }
+
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    font-weight: 400;
+    color: var(--text-dark);
+    margin-bottom: 14px;
+    letter-spacing: 0.5px;
+  }
+
+  /* Massage types */
+  .massage-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 28px;
+  }
+
+  .massage-card {
+    background: var(--petal);
+    border-radius: 16px;
+    padding: 14px 18px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    border: 2px solid transparent;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .massage-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(242,196,206,0.4), transparent);
+    opacity: 0;
+    transition: opacity 0.25s;
+  }
+
+  .massage-card:hover::before,
+  .massage-card.active::before { opacity: 1; }
+
+  .massage-card.active {
+    border-color: var(--deep-rose);
+    background: white;
+    box-shadow: 0 4px 20px rgba(201,122,143,0.2);
+  }
+
+  .massage-emoji {
+    font-size: 26px;
+    width: 44px;
+    height: 44px;
+    background: white;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 8px rgba(200,120,150,0.15);
+    flex-shrink: 0;
+  }
+
+  .massage-info { flex: 1; }
+
+  .massage-name {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text-dark);
+    margin-bottom: 2px;
+  }
+
+  .massage-desc {
+    font-size: 11px;
+    color: var(--text-light);
+    line-height: 1.4;
+  }
+
+  .massage-duration {
+    font-size: 12px;
+    color: var(--deep-rose);
+    font-weight: 500;
+    flex-shrink: 0;
+  }
+
+  .check-icon {
+    width: 20px; height: 20px;
+    background: var(--deep-rose);
+    border-radius: 50%;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .massage-card.active .check-icon {
+    display: flex;
+  }
+
+  .check-icon::after {
+    content: '✓';
+    color: white;
+    font-size: 11px;
+    font-weight: 600;
+  }
+
+  /* Time slots */
+  .time-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-bottom: 28px;
+  }
+
+  .time-slot {
+    background: var(--petal);
+    border-radius: 12px;
+    padding: 10px 8px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    border: 2px solid transparent;
+  }
+
+  .time-slot.active {
+    background: white;
+    border-color: var(--deep-rose);
+    box-shadow: 0 4px 16px rgba(201,122,143,0.2);
+  }
+
+  .time-slot .time {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text-dark);
+    display: block;
+  }
+
+  .time-slot .period {
+    font-size: 10px;
+    color: var(--text-light);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .time-slot.active .time { color: var(--deep-rose); }
+
+  /* Form */
+  .form-group {
+    margin-bottom: 14px;
+  }
+
+  .form-label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--text-light);
+    margin-bottom: 7px;
+    display: block;
+  }
+
+  .form-input {
+    width: 100%;
+    background: var(--petal);
+    border: 2px solid transparent;
+    border-radius: 12px;
+    padding: 12px 16px;
+    font-size: 14px;
+    color: var(--text-dark);
+    font-family: 'DM Sans', sans-serif;
+    transition: all 0.2s;
+    outline: none;
+  }
+
+  .form-input:focus {
+    border-color: var(--rose);
+    background: white;
+  }
+
+  /* Book button */
+  .book-btn {
+    width: 100%;
+    background: linear-gradient(135deg, var(--rose), var(--deep-rose));
+    color: white;
+    border: none;
+    border-radius: 16px;
+    padding: 16px;
+    font-size: 15px;
+    font-weight: 500;
+    font-family: 'DM Sans', sans-serif;
+    cursor: pointer;
+    margin-top: 8px;
+    letter-spacing: 0.5px;
+    transition: all 0.25s ease;
+    box-shadow: 0 8px 24px rgba(201,122,143,0.35);
+  }
+
+  .book-btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 12px 30px rgba(201,122,143,0.45);
+  }
+
+  .book-btn:active { transform: translateY(0); }
+
+  /* Decorative dots */
+  .dots {
+    display: flex;
+    justify-content: center;
+    gap: 6px;
+    margin-top: 20px;
+  }
+
+  .dot {
+    width: 5px; height: 5px;
+    border-radius: 50%;
+    background: var(--blush);
+  }
+
+  .dot.active {
+    width: 16px;
+    border-radius: 3px;
+    background: var(--deep-rose);
+  }
+
+  /* Success overlay */
+  .success-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(160deg, #F2C4CE, #FDE8EE);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.4s ease;
+    z-index: 10;
+    padding: 40px;
+    text-align: center;
+  }
+
+  .success-overlay.show {
+    opacity: 1;
+    pointer-events: all;
+  }
+
+  .success-icon {
+    width: 80px; height: 80px;
+    background: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 36px;
+    margin-bottom: 24px;
+    box-shadow: 0 12px 40px rgba(201,122,143,0.3);
+    animation: popIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  @keyframes popIn {
+    from { transform: scale(0); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+  }
+
+  .success-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 32px;
+    color: var(--text-dark);
+    margin-bottom: 10px;
+  }
+
+  .success-text {
+    font-size: 14px;
+    color: var(--text-mid);
+    line-height: 1.6;
+  }
+
+  .success-back {
+    margin-top: 32px;
+    background: white;
+    color: var(--deep-rose);
+    border: none;
+    border-radius: 14px;
+    padding: 14px 32px;
+    font-size: 14px;
+    font-weight: 500;
+    font-family: 'DM Sans', sans-serif;
+    cursor: pointer;
+    box-shadow: 0 4px 16px rgba(201,122,143,0.2);
+  }
+
+  .divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--blush), transparent);
+    margin: 4px 0 20px;
+  }
+
+  .autofill-btn {
+    background: linear-gradient(135deg, var(--blush), var(--rose));
+    border: none;
+    border-radius: 20px;
+    padding: 6px 14px;
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--text-dark);
+    font-family: 'DM Sans', sans-serif;
+    cursor: pointer;
+    letter-spacing: 0.3px;
+    box-shadow: 0 2px 10px rgba(201,122,143,0.25);
+    transition: all 0.2s ease;
+  }
+
+  .autofill-btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 14px rgba(201,122,143,0.35);
+  }
+
+  .autofill-btn.filled {
+    background: linear-gradient(135deg, #b8f0d8, #7dd9ab);
+    color: #1a4a30;
+  }
+</style>
+</head>
+<body>
+<div class="phone">
+  <div class="screen">
+    <div class="hero">
+      <div class="status-bar">
+        <span>9:41</span>
+        <span>●●●</span>
+      </div>
+      <div class="logo">Sere<span>nity</span></div>
+      <div class="tagline">Massage & Wellness</div>
+    </div>
+
+    <div class="content">
+
+      <!-- Massage types -->
+      <div class="section-title">Choose your massage</div>
+      <div class="massage-grid">
+        <div class="massage-card" onclick="selectMassage(this, 'Swedish Massage')">
+          <div class="massage-emoji">🌸</div>
+          <div class="massage-info">
+            <div class="massage-name">Swedish Massage</div>
+            <div class="massage-desc">Relaxing full-body treatment</div>
+          </div>
+          <div class="massage-duration">60 min</div>
+          <div class="check-icon"></div>
+        </div>
+        <div class="massage-card" onclick="selectMassage(this, 'Deep Tissue')">
+          <div class="massage-emoji">💆</div>
+          <div class="massage-info">
+            <div class="massage-name">Deep Tissue</div>
+            <div class="massage-desc">Targets muscle tension & pain</div>
+          </div>
+          <div class="massage-duration">90 min</div>
+          <div class="check-icon"></div>
+        </div>
+        <div class="massage-card" onclick="selectMassage(this, 'Hot Stone')">
+          <div class="massage-emoji">🪨</div>
+          <div class="massage-info">
+            <div class="massage-name">Hot Stone</div>
+            <div class="massage-desc">Warm stones for deep relaxation</div>
+          </div>
+          <div class="massage-duration">75 min</div>
+          <div class="check-icon"></div>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <!-- Time slots -->
+      <div class="section-title">Pick a time</div>
+      <div class="time-grid">
+        <div class="time-slot" onclick="selectTime(this)">
+          <span class="time">10:00</span>
+          <span class="period">AM</span>
+        </div>
+        <div class="time-slot" onclick="selectTime(this)">
+          <span class="time">12:30</span>
+          <span class="period">PM</span>
+        </div>
+        <div class="time-slot" onclick="selectTime(this)">
+          <span class="time">2:00</span>
+          <span class="period">PM</span>
+        </div>
+        <div class="time-slot" onclick="selectTime(this)">
+          <span class="time">4:00</span>
+          <span class="period">PM</span>
+        </div>
+        <div class="time-slot" onclick="selectTime(this)">
+          <span class="time">5:30</span>
+          <span class="period">PM</span>
+        </div>
+        <div class="time-slot" onclick="selectTime(this)">
+          <span class="time">7:00</span>
+          <span class="period">PM</span>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <!-- Form -->
+      <div class="section-title">Your details</div>
+      <div class="form-group">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:7px;">
+          <label class="form-label" style="margin-bottom:0">Your details</label>
+          <button class="autofill-btn" onclick="autoFill()">✦ Auto Fill</button>
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Full Name</label>
+        <input class="form-input" id="nameInput" type="text" placeholder="Your name">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Email</label>
+        <input class="form-input" id="emailInput" type="email" placeholder="your@email.com">
+      </div>
+
+      <button class="book-btn" onclick="bookNow()">Book Appointment ✦</button>
+
+      <div class="dots">
+        <div class="dot active"></div>
+        <div class="dot"></div>
+        <div class="dot"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Success overlay -->
+  <div class="success-overlay" id="successOverlay">
+    <div class="success-icon">🌸</div>
+    <div class="success-title">Booked!</div>
+    <div class="success-text" id="successText">Your appointment has been confirmed. See you soon!</div>
+    <button class="success-back" onclick="resetApp()">Book another ↩</button>
+  </div>
+</div>
+
+<script>
+  function autoFill() {
+    const btn = document.querySelector('.autofill-btn');
+    document.getElementById('nameInput').value = 'An**';
+    document.getElementById('emailInput').value = 'an*****g@gmail.com';
+    btn.textContent = '✓ Filled';
+    btn.classList.add('filled');
+  }
+
+  let selectedMassage = '';
+  let selectedTime = '';
+
+  function selectMassage(el, name) {
+    document.querySelectorAll('.massage-card').forEach(c => c.classList.remove('active'));
+    el.classList.add('active');
+    selectedMassage = name;
+  }
+
+  function selectTime(el) {
+    document.querySelectorAll('.time-slot').forEach(s => s.classList.remove('active'));
+    el.classList.add('active');
+    selectedTime = el.querySelector('.time').textContent + ' ' + el.querySelector('.period').textContent;
+  }
+
+  function maskInput(input, type) {
+    const val = input.value;
+    if (val.length < 2) return;
+
+    if (type === 'name') {
+      const parts = val.split(' ');
+      const masked = parts.map((p, i) => {
+        if (p.length <= 1) return p;
+        const visible = Math.ceil(p.length / 2);
+        return p.substring(0, visible) + '*'.repeat(p.length - visible);
+      });
+      input.dataset.real = val;
+      // show masked as placeholder style but keep cursor
+    }
+
+    if (type === 'email') {
+      if (val.includes('@')) {
+        const [local, domain] = val.split('@');
+        const visible = Math.ceil(local.length / 2);
+        const masked = local.substring(0, visible) + '*'.repeat(Math.max(0, local.length - visible)) + '@' + domain;
+        input.dataset.real = val;
+      }
+    }
+  }
+
+  function getMasked(input, type) {
+    const val = input.value;
+    if (!val) return '';
+
+    if (type === 'name') {
+      const parts = val.split(' ');
+      return parts.map(p => {
+        if (p.length <= 1) return p;
+        const visible = Math.ceil(p.length / 2);
+        return p.substring(0, visible) + '*'.repeat(p.length - visible);
+      }).join(' ');
+    }
+
+    if (type === 'email') {
+      if (val.includes('@')) {
+        const [local, domain] = val.split('@');
+        const visible = Math.ceil(local.length / 2);
+        return local.substring(0, visible) + '*'.repeat(Math.max(0, local.length - visible)) + '@' + domain;
+      }
+    }
+    return val;
+  }
+
+  function bookNow() {
+    const nameVal = document.getElementById('nameInput').value;
+    const emailVal = document.getElementById('emailInput').value;
+
+    if (!selectedMassage) { alert('Please select a massage type'); return; }
+    if (!selectedTime) { alert('Please select a time'); return; }
+    if (!nameVal) { alert('Please enter your name'); return; }
+    if (!emailVal) { alert('Please enter your email'); return; }
+
+    const maskedName = getMasked(document.getElementById('nameInput'), 'name');
+    const maskedEmail = getMasked(document.getElementById('emailInput'), 'email');
+
+    document.getElementById('successText').innerHTML =
+      `<strong>${maskedName}</strong><br>${maskedEmail}<br><br>` +
+      `✦ ${selectedMassage}<br>🕐 ${selectedTime}`;
+
+    document.getElementById('successOverlay').classList.add('show');
+  }
+
+  function resetApp() {
+    document.getElementById('successOverlay').classList.remove('show');
+    document.querySelectorAll('.massage-card').forEach(c => c.classList.remove('active'));
+    document.querySelectorAll('.time-slot').forEach(s => s.classList.remove('active'));
+    document.getElementById('nameInput').value = '';
+    document.getElementById('emailInput').value = '';
+    const btn = document.querySelector('.autofill-btn');
+    btn.textContent = '✦ Auto Fill';
+    btn.classList.remove('filled');
+    selectedMassage = '';
+    selectedTime = '';
+  }
+</script>
+</body>
+</html>
